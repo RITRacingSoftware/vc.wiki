@@ -9,9 +9,17 @@ There are two linear potentiometers built into the accelerator pedal of the car.
 
 The VC's main task is, in real time, reading the accelerator position sensors and requesting torque from the motor controller accordingly. At a rate of 100Hz, the VC reads the pedal position using the ADC, inputs this position into a function to determine how much torque to request, and sends a CAN message requesting this torque to the motor controller (this is very simplified, there are more intermediate steps and safety checks).
 
-The VC 
-
 ## Accelerator/Brake Safety Checks
+The following safety checks are performed in relation to the accelerator/brake pedals. Some of these checks are required by the Formula SAE/Student competition rules. These rules refer to some of these checks with the acronym "APPS" (Accelerator Pedal Position Sensor).
+* Sensor Agreement Check
+  - This is required by the rules (APPS). The two accelerator position sensors are supposed to read within 10% of one another. If the difference in readings is beyond 10%, no torque is commanded from the motor controller.
+* Double Pedal Check
+  - This is required by the rules (APPS). If the accelerator and brake pedals are pressed simultaneously, no torque is commanded from the motor controller.
+* Brake Sensor Rationality Check
+  - The brake sensor changes its output voltage with the pressure input to the brake system by the driver's foot. If the pressure indicated by this sensor isn't realistic, no torque is commanded from the motor controller.
+
+These three conditions are known as "Faults". A fault is a known and detectable failure mode of the VC. The VC maintains a state machine (see the VehicleState module). When this state is "faulted", no torque is commanded from the motor controller. A fault is not to be confused with a "fault condition", which is a state of inputs in which a fault should be detected and declared by the VC. 
+
 
 ## Ready-to-Drive Sequence
 
