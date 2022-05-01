@@ -1,4 +1,4 @@
-# **Important**
+# Important Note
 We thought it would be funny to nickname the VC the "TurboCharger". It was not that funny. But that's why some documents on the drive related to this say "Turbo" on them.
 
 # What does the Vehicle Controller do?
