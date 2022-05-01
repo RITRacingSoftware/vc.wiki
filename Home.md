@@ -1,3 +1,6 @@
+# **Important**
+We thought it would be funny to nickname the VC the "TurboCharger". It was not that funny. But that's why some documents related to this say "Turbo" on them.
+
 # What does the Vehicle Controller do?
 The Vehicle Controller (VC) is an stm32 microcontroller on the shutdown circuit that acts as the throttle of the car. The VC also controls the start button and ready-to-drive sequence. Some controls related safety checks required by the competition rules are also performed by the VC.
 
