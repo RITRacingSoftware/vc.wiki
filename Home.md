@@ -1,5 +1,5 @@
 # **Important**
-We thought it would be funny to nickname the VC the "TurboCharger". It was not that funny. But that's why some documents related to this say "Turbo" on them.
+We thought it would be funny to nickname the VC the "TurboCharger". It was not that funny. But that's why some documents on the drive related to this say "Turbo" on them.
 
 # What does the Vehicle Controller do?
 The Vehicle Controller (VC) is an stm32 microcontroller on the shutdown circuit that acts as the throttle of the car. The VC also controls the start button and ready-to-drive sequence. Some controls related safety checks required by the competition rules are also performed by the VC.
@@ -20,9 +20,10 @@ The following safety checks are performed in relation to the accelerator/brake p
 
 These three conditions are known as "Faults". A fault is a known and detectable failure mode of the VC. The VC maintains a state machine (see the VehicleState module). When this state is "faulted", no torque is commanded from the motor controller. A fault is not to be confused with a "fault condition", which is a state of inputs in which a fault should be detected and declared by the VC. 
 
-
 ## Ready-to-Drive Sequence
+There's some rules involved here, but this is also required for basically any electric car with today's architecture. The Ready-to-Drive (RTD) sequence is the VC checking several inputs before moving into a state where it will command torque from the motor controller. The VehicleState module is the high level actor in this sequence. This sequence involves waiting for the driver to press the push-to-start button (known as the RTD button) and triggering the RTD sound. The VC must also enable the motor controller during this process.
 
 ## Shutdown Circuit Monitoring
+When this system was conceived, we decided it could fit on the shutdown circuit. This gave us a cool opportunity to read and log the shutdown circuit fault lines (different from VC faults, these physically disable the high voltage system). The shutdown faults are connected to digital inputs on the microcontroller and polled at a rate of 1kHz. A CAN message containing the state of these lines is also sent out at this rate. This is purely a logging feature meant for debugging the car when seemingly random shutdown circuit faults occur. It's important to note here that the circuitry for monitoring these lines does not directly connect them to the microcontroller, as doing so would allow us to write code to disable hardware faults. The VC cannot physically disable hardware faults.
 
 ## Dashboard Input Support
